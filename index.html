@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marques &amp; Malheiros Advocacia | Barra do Garças (MT) e Aragarças (GO)</title>
+<meta name="description" content="Marques & Malheiros Advocacia. Atendimento presencial em Barra do Garças (MT) e Aragarças (GO) e on-line em todo o Brasil.">
+<meta name="theme-color" content="#0f1a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-17 -38 144 144'%3E%3Crect x='-17' y='-38' width='144' height='144' rx='22' fill='%230f1a2b'/%3E%3Cg fill='none' stroke-width='5'%3E%3Cpath d='M3 73V3L40 50L77 3V73' stroke='%23c6a35f'/%3E%3Cpath d='M30 73V3L68.5 50L107 3V73' stroke='%23f4efe6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f1a2b;--navy2:#16243a;--navy3:#0a1320;--gold:#c6a35f;--gold2:#e2c99a;--ivory:#f4efe6;--paper:#f8f5ef;--ink:#18212e;--mut:#5d6674;--line:#e4ddcf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.12}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:120px 0;position:relative}
+.dark{background:var(--navy);color:var(--ivory)}
+.white{background:#fff}
+.hide{display:none!important}
+
+/* ===== monograma MM ===== */
+.mm{display:block;width:100%;height:auto;overflow:visible}
+.mm path{fill:none;stroke-width:2.6;stroke-miterlimit:10;transition:opacity .4s,filter .4s}
+.mm .m1{stroke:var(--gold)}
+.mm .m2{stroke:var(--m2,var(--ivory))}
+.mm .cx{fill:none;stroke:var(--gold2);stroke-width:1.2;opacity:0;transition:opacity .4s}
+.mm.thick path{stroke-width:4.5}
+.ink-mm{--m2:var(--navy)}
+.draw .mm path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.7s cubic-bezier(.6,.1,.2,1) forwards}
+.draw .mm .m2{animation-delay:.35s}
+.pending{opacity:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+.wordmark{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory)}
+.adv{display:flex;align-items:center;justify-content:center;gap:20px;color:var(--gold);font-size:12px;letter-spacing:.55em;font-weight:500;text-transform:uppercase}
+.adv span{padding-left:.55em}
+.adv:before,.adv:after{content:"";height:1px;width:64px;background:var(--gold);opacity:.75}
+
+/* ===== botões ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-radius:2px;transition:background .3s,color .3s,border-color .3s}
+.btn-sm{padding:11px 18px;font-size:11px}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold2)}
+.btn-line{border:1px solid rgba(198,163,95,.6);color:var(--ivory)}
+.btn-line:hover{background:rgba(198,163,95,.12);border-color:var(--gold)}
+.btn-ink{border:1px solid var(--navy);color:var(--navy);background:#fff}
+.btn-ink:hover{background:var(--navy);color:var(--ivory)}
+
+/* ===== abertura ===== */
+#loader{position:fixed;inset:0;background:var(--navy);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .8s,visibility .8s}
+#loader.out{opacity:0;visibility:hidden}
+#loader .lm{width:96px}
+#loader .wordmark{font-size:17px;letter-spacing:.35em;opacity:0;animation:fade 1s forwards .9s;padding:0 20px;text-align:center}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:200}
+
+/* ===== cabeçalho ===== */
+header{position:fixed;inset:0 0 auto;z-index:100;padding:22px 0;transition:.4s}
+header.solid{background:rgba(15,26,43,.96);backdrop-filter:blur(10px);padding:12px 0;box-shadow:0 1px 0 rgba(198,163,95,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--ivory)}
+.brand .bm{width:44px;flex-shrink:0}
+.brand .bt{border-left:1px solid rgba(198,163,95,.4);padding-left:14px;line-height:1.2}
+.brand b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:18px;letter-spacing:.14em}
+.brand small{font-size:9px;letter-spacing:.5em;color:var(--gold)}
+.menu{display:flex;align-items:center;gap:30px;list-style:none}
+.menu a:not(.btn){position:relative;color:#d5dbe3;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;transition:color .3s}
+.menu a:not(.btn):after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:.35s}
+.menu a:not(.btn):hover{color:var(--gold2)}
+.menu a:not(.btn):hover:after{width:100%}
+.burger{display:none;position:relative;z-index:120}
+.burger span{display:block;width:26px;height:1.5px;background:var(--ivory);margin:7px 0;transition:.3s}
+.burger.x span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.burger.x span:nth-child(2){opacity:0}
+.burger.x span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+
+/* ===== hero ===== */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ivory);padding:140px 0 130px;overflow:hidden;
+ background:radial-gradient(900px 560px at 50% 42%,#1c2d48 0%,transparent 65%),linear-gradient(180deg,#0f1a2b,#0a1320)}
+.hero:before{content:"";position:absolute;inset:22px;border:1px solid rgba(198,163,95,.2);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(198,163,95,.04) 0 1px,transparent 1px 120px);-webkit-mask-image:radial-gradient(circle at 50% 45%,transparent 22%,#000 75%);mask-image:radial-gradient(circle at 50% 45%,transparent 22%,#000 75%)}
+.hero-in{position:relative;z-index:1}
+.hero-mark{width:clamp(110px,15vw,165px);margin:0 auto 38px}
+.hero h1{font-size:clamp(30px,6vw,76px);margin-right:-.16em;text-wrap:balance}
+.hero .adv{margin-top:20px;font-size:clamp(11px,1.2vw,14px)}
+.tagline{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.3vw,27px);color:#c6ced8;max-width:620px;margin:38px auto;line-height:1.4}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.local{margin-top:30px;font-size:13px;color:#93a0ae}
+.local b{color:#d6dce4;font-weight:600}
+.fu{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.ready .fu{opacity:1;transform:none}
+.scroll-ind{position:absolute;bottom:34px;left:50%;width:1px;height:56px;background:rgba(198,163,95,.25);overflow:hidden;z-index:2}
+.scroll-ind span{position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:sc 2s infinite}
+@keyframes sc{to{top:100%}}
+
+/* ===== faixa de fatos ===== */
+.facts{background:var(--navy3);color:var(--ivory);border-top:1px solid rgba(198,163,95,.2)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:30px 26px;border-left:1px solid rgba(198,163,95,.15)}
+.fact:last-child{border-right:1px solid rgba(198,163,95,.15)}
+.fact small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
+.fact b{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:500;line-height:1.25;display:block}
+
+/* ===== títulos de seção ===== */
+.kick{display:inline-flex;align-items:center;gap:14px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.kick i{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:17px;letter-spacing:.06em;font-weight:600}
+.kick:after{content:"";width:44px;height:1px;background:var(--gold)}
+.center .kick:before{content:"";width:44px;height:1px;background:var(--gold)}
+.title{font-size:clamp(38px,4.8vw,58px);margin:16px 0 18px}
+.title em{font-style:italic;color:var(--gold)}
+.lead{color:var(--mut);font-size:17px;max-width:640px}
+.lead+.lead{margin-top:14px}
+.dark .lead{color:#a8b3c0}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 24px}
+.orn:before,.orn:after{content:"";width:60px;height:1px;background:var(--gold);opacity:.6}
+.orn .mm{width:34px}
+
+/* ===== escritório ===== */
+.esc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:start}
+.vals{list-style:none;margin-top:38px;border-top:1px solid var(--line)}
+.vals li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:18px 0;border-bottom:1px solid var(--line)}
+.vals li>i{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold)}
+.vals b{font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600;display:block;line-height:1.2}
+.vals span{color:var(--mut);font-size:14.5px}
+.socios-h{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:16px}
+.socio{position:relative;background:linear-gradient(155deg,var(--navy2),var(--navy));color:var(--ivory);padding:40px 38px 36px;overflow:hidden;margin-bottom:20px;border-top:2px solid var(--gold)}
+.socio .wm{position:absolute;right:-30px;bottom:-34px;width:210px;opacity:.07;pointer-events:none}
+.role{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.socio h3{font-size:31px;margin:10px 0 14px;position:relative}
+.socio .oab{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.socio .oab span{font-size:11.5px;letter-spacing:.14em;border:1px solid rgba(198,163,95,.45);color:var(--gold2);padding:4px 12px}
+.socio .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;position:relative}
+
+/* ===== áreas ===== */
+.areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(198,163,95,.22);border:1px solid rgba(198,163,95,.22);margin-top:60px}
+.area{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--navy);padding:34px 28px 30px;min-height:240px;overflow:hidden}
+.area:before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--gold);transition:width .45s}
+.area:hover{background:var(--navy2)}
+.area:hover:before{width:100%}
+.area .n{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:16px;letter-spacing:.12em}
+.area h3{font-size:31px;margin:16px 0 8px;color:var(--ivory)}
+.area p{color:#9eaab8;font-size:14px;line-height:1.55}
+.area .more{margin-top:auto;padding-top:22px}
+.area.cta{background:var(--gold)}
+.area.cta:hover{background:var(--gold2)}
+.area.cta:before{background:var(--navy)}
+.area.cta h3,.area.cta .n,.area.cta .more{color:var(--navy)}
+.area.cta p{color:#3d3527}
+.more{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;display:inline-flex;gap:8px}
+.more i{transition:transform .3s;font-style:normal}
+.area:hover .more i,.post-btn:hover .more i{transform:translateX(6px)}
+
+/* ===== informativos ===== */
+.blog-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;padding:8px 16px;font-size:12.5px;transition:.25s}
+.chips button:hover{border-color:var(--gold)}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.post.off{display:none}
+.post-btn{display:flex;flex-direction:column;width:100%;height:100%;text-align:left;background:#fff;border:1px solid var(--line);transition:transform .35s,box-shadow .35s,border-color .35s}
+.post-btn:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(15,26,43,.13);border-color:rgba(198,163,95,.7)}
+.ig-top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ig-av{width:34px;height:34px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--gold);flex-shrink:0}
+.ig-av .mm{width:20px}
+.ig-top b{font-size:13px;display:block;line-height:1.2}
+.ig-top small{font-size:11px;color:var(--mut)}
+.post-cover{overflow:hidden}
+.post-cover .slide{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.post-btn:hover .post-cover .slide{transform:scale(1.03)}
+.post-info{padding:20px 24px 26px;display:flex;flex-direction:column;flex:1}
+.post-cat{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.post-info h3{font-size:25px;margin:6px 0 8px}
+.post-info p{color:var(--mut);font-size:14.5px;margin-bottom:16px}
+.post-info .more{margin-top:auto}
+.post-soon{justify-content:center;align-items:center;text-align:center;padding:50px 30px;background:linear-gradient(160deg,var(--navy2),var(--navy));color:var(--ivory);border:0;position:relative;overflow:hidden}
+.post-soon .wm{position:absolute;width:260px;opacity:.06;left:50%;top:50%;transform:translate(-50%,-50%)}
+.post-soon .ig{width:46px;height:46px;stroke:var(--gold);fill:none;stroke-width:1.3;margin-bottom:18px;position:relative}
+.post-soon h3{font-size:30px;margin-bottom:8px;position:relative}
+.post-soon p{color:#aab4c0;font-size:15px;margin-bottom:22px;position:relative}
+
+/* ===== slide (mesmo visual dos carrosséis do Instagram) ===== */
+.slide{--m2:var(--ivory);container-type:inline-size;aspect-ratio:4/5;background:#0f1a2b;position:relative;color:#f4efe6;overflow:hidden;width:100%}
+.sl-wm{position:absolute;right:-8cqw;top:10cqw;width:50cqw;opacity:.045;pointer-events:none}
+.sl-in{position:absolute;inset:3.7cqw;border:1px solid rgba(198,163,95,.35);padding:5.5cqw 5.2cqw 4.5cqw;display:flex;flex-direction:column}
+.sl-eb{font-size:2.1cqw;letter-spacing:.35em;color:var(--gold);font-weight:500;text-transform:uppercase}
+.sl-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3cqw;padding:3cqw 0}
+.sl-h{font-size:8.2cqw;line-height:1.08;font-weight:500;color:#f4efe6}
+.sl-h.sm{font-size:7cqw}
+.sl-h em{color:var(--gold);font-style:italic}
+.sl-rule{width:11cqw;height:1px;background:var(--gold)}
+.sl-p{font-size:3.5cqw;line-height:1.5;color:#e9e3d8}
+.sl-p strong{color:var(--gold);font-weight:700}
+.sl-note{font-size:2.7cqw;color:#c3c8ce;line-height:1.5}
+.sl-big{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:17cqw;line-height:1;font-weight:500}
+.sl-list{list-style:none;border-top:1px solid rgba(255,255,255,.15)}
+.sl-list li{display:flex;gap:3.5cqw;padding:2.5cqw 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:3.3cqw;line-height:1.4;align-items:baseline}
+.sl-list li b{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:4.8cqw;font-weight:500;min-width:3cqw}
+.sl-cta{background:#c6a35f;color:#0f1a2b;padding:4cqw 4.5cqw}
+.sl-cta small{font-size:2.1cqw;letter-spacing:.25em;font-weight:700;display:block;margin-bottom:1.2cqw}
+.sl-cta p{font-family:"Cormorant Garamond",serif;font-size:5.4cqw;line-height:1.18;font-weight:600}
+.sl-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:4cqw}
+.sl-brand{display:flex;align-items:center;gap:2.6cqw}
+.sl-brand .mm{width:8.5cqw}
+.sl-brand b{font-family:"Cormorant Garamond",serif;font-size:3.5cqw;font-weight:600;display:block;line-height:1.1;letter-spacing:.06em}
+.sl-brand small{font-size:1.8cqw;letter-spacing:.45em;color:var(--gold)}
+.sl-num{font-size:2.3cqw;color:#c9ced4;letter-spacing:.18em}
+.sl-disc{font-size:1.9cqw;color:#c9ced4}
+
+/* carrossel */
+.car{position:relative;max-width:420px;margin:24px auto 0;overflow:hidden;box-shadow:0 24px 50px rgba(15,26,43,.3)}
+.car-track{display:flex;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.car-track>.slide{flex:0 0 100%}
+.car-prev,.car-next{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(198,163,95,.6);background:rgba(15,26,43,.8);color:var(--gold2);font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.3s}
+.car-prev{left:10px}.car-next{right:10px}
+.car-prev:hover,.car-next:hover{background:var(--gold);color:var(--navy)}
+.car-prev:disabled,.car-next:disabled{opacity:0;pointer-events:none}
+.car-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.car-dots button{width:8px;height:8px;border-radius:6px;background:#d6cfc2;transition:.3s}
+.car-dots button.on{background:var(--gold);width:24px}
+
+/* ===== como funciona ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;position:relative}
+.steps:before{content:"";position:absolute;left:27px;right:27px;top:27px;height:1px;background:var(--line)}
+.step{padding-right:28px;position:relative}
+.step .k{width:54px;height:54px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;background:#fff;transform:rotate(45deg) scale(.82);position:relative;z-index:1}
+.step .k span{transform:rotate(-45deg);font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold)}
+.step h3{font-size:25px;margin:26px 0 8px}
+.step p{color:var(--mut);font-size:15px}
+.steps-cta{display:flex;justify-content:center;margin-top:56px}
+
+/* ===== nossa marca ===== */
+.sym-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px}
+.mark{max-width:400px;margin:0 auto;width:100%;padding:30px;cursor:pointer}
+.mark .mm path{stroke-width:2.2}
+.mark[data-f="dois"] .mm path{filter:drop-shadow(0 0 6px rgba(226,201,154,.85))}
+.mark[data-f="laco"] .mm path{opacity:.3}
+.mark[data-f="laco"] .mm .cx{opacity:1}
+.mark[data-f="cores"] .mm .m1{filter:drop-shadow(0 0 8px rgba(198,163,95,.9))}
+.replay{display:flex;justify-content:center;margin-top:16px}
+.parts{display:grid;gap:14px}
+.part{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:20px 22px;border:1px solid rgba(198,163,95,.2);text-align:left;transition:.35s}
+.part.on,.part:hover{border-color:var(--gold);background:rgba(198,163,95,.07)}
+.part .k{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:20px;transition:.3s}
+.part.on .k{background:var(--gold);color:var(--navy)}
+.part h3{font-size:25px;color:var(--gold2)}
+.part small{color:#8f9bab;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase}
+.part .txt{max-height:0;overflow:hidden;opacity:0;transition:max-height .55s ease,opacity .4s,margin .4s}
+.part.on .txt{max-height:260px;opacity:1;margin-top:8px}
+.part p{color:#b9c2cd;font-size:15px}
+.cores{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
+.cor{display:flex;align-items:center;gap:8px;font-size:13px;color:#b9c2cd}
+.cor i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-block}
+
+/* ===== dúvidas ===== */
+.faq{max-width:840px;margin:50px auto 0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary,.mfaq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.faq summary{font-family:"Cormorant Garamond",serif;font-size:25px}
+.faq summary::-webkit-details-marker,.mfaq summary::-webkit-details-marker{display:none}
+.faq summary i,.mfaq summary i{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;position:relative;flex-shrink:0;transition:.4s}
+.mfaq summary i{width:28px;height:28px}
+.faq summary i:before,.faq summary i:after,.mfaq summary i:before,.mfaq summary i:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--gold);transform:translate(-50%,-50%);transition:.4s}
+.faq summary i:after,.mfaq summary i:after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i,.mfaq details[open] summary i{background:var(--gold)}
+.faq details[open] summary i:before,.faq details[open] summary i:after,.mfaq details[open] summary i:before,.mfaq details[open] summary i:after{background:var(--navy)}
+.faq details[open] summary i:after,.mfaq details[open] summary i:after{transform:translate(-50%,-50%) rotate(0)}
+.faq p{color:var(--mut);padding-top:12px;animation:fadeIn .5s}
+.mfaq details{border-bottom:1px solid var(--line);padding:13px 0}
+.mfaq summary{font-weight:600;font-size:15px}
+.mfaq p{color:var(--mut);font-size:14.5px;padding-top:8px;animation:fadeIn .4s}
+
+/* ===== contato ===== */
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:50px;align-items:start}
+.ct-adv{display:flex;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ini{width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:20px;flex-shrink:0;box-shadow:inset 0 0 0 1px var(--gold)}
+.ct-adv b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;display:block;line-height:1.2}
+.ct-adv small{display:block;color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:2px 0 8px}
+.ct-adv a{display:flex;align-items:center;gap:8px;font-size:15px;transition:.25s;word-break:break-all}
+.ct-adv a:hover{color:var(--gold)}
+.ct-adv a svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.6;flex-shrink:0}
+.ct-item{display:block;padding:20px 0 20px 68px;border-bottom:1px solid var(--line);position:relative}
+.ct-item svg{position:absolute;left:15px;top:24px;width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.ct-item small{display:block;color:var(--gold);font-size:11px;letter-spacing:.25em;text-transform:uppercase;font-weight:700}
+.form{background:var(--paper);padding:40px;border:1px solid var(--line);border-top:3px solid var(--gold)}
+.form h3{font-size:32px;margin-bottom:22px}
+.field{position:relative;margin-bottom:16px}
+.field input,.field select,.field textarea{width:100%;padding:24px 16px 10px;border:1px solid var(--line);border-radius:2px;background:#fff;font:inherit;color:var(--ink);transition:.25s;resize:vertical;appearance:none}
+.field label{position:absolute;left:17px;top:17px;color:var(--mut);font-size:15px;transition:.2s;pointer-events:none}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(198,163,95,.15)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label,.field select+label{top:7px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.form .btn{width:100%;margin-top:6px}
+.form .obs{font-size:12px;color:var(--mut);margin-top:12px;text-align:center}
+
+/* ===== rodapé ===== */
+footer{background:var(--navy3);color:#8592a1;font-size:13px;padding:76px 0 40px;text-align:center}
+.f-lock .mm{width:78px;margin:0 auto 24px}
+.f-lock .wordmark{font-size:24px;margin-right:-.16em}
+.f-lock .adv{margin:12px 0 34px;font-size:10px}
+.f-nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-bottom:30px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#c3cbd5}
+.f-nav a:hover{color:var(--gold2)}
+footer p{max-width:780px;margin:6px auto}
+.f-bot{border-top:1px solid rgba(198,163,95,.15);margin-top:30px;padding-top:24px}
+
+/* ===== flutuantes e janela ===== */
+.wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:90;transition:transform .3s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:#fff}
+#totop{position:fixed;right:30px;bottom:96px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(15,26,43,.9);color:var(--gold);font-size:18px;z-index:90;opacity:0;visibility:hidden;transform:translateY(10px);transition:.35s}
+#totop.show{opacity:1;visibility:visible;transform:none}
+.modal{position:fixed;inset:0;background:rgba(10,19,32,.75);backdrop-filter:blur(6px);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.35s}
+.modal.open{opacity:1;visibility:visible}
+.m-box{background:var(--paper);max-width:680px;width:100%;padding:50px 48px;position:relative;transform:translateY(30px);transition:.45s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow:auto;border-top:3px solid var(--gold)}
+.modal.open .m-box{transform:none}
+.m-wm{position:absolute;right:28px;top:64px;width:150px;opacity:.06;pointer-events:none}
+.m-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;transition:.3s;z-index:2}
+.m-x:hover{transform:rotate(90deg);border-color:var(--gold)}
+#m-body{position:relative;z-index:1}
+#m-body>h3{font-size:38px;margin:12px 0 10px}
+.m-sec{margin-top:26px}
+.m-sec h4{font-family:Manrope,sans-serif;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.m-sec>p{color:var(--mut);font-size:15px;margin-bottom:12px}
+.m-sec ul{list-style:none;display:grid;gap:8px}
+.m-sec li{padding-left:26px;position:relative}
+.m-sec li:before{content:"";position:absolute;left:0;top:12px;width:14px;height:1.5px;background:var(--gold)}
+.m-hit{background:#fff;border:1px solid var(--gold);padding:24px}
+.m-hit h4{font-family:"Cormorant Garamond",serif;font-size:28px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:500}
+.advs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adv-opt{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);background:#fff;transition:.3s}
+.adv-opt:hover{border-color:var(--gold);box-shadow:0 14px 30px rgba(15,26,43,.1)}
+.adv-opt .ini{width:46px;height:46px;font-size:18px}
+.adv-opt b{display:block;font-size:15px;line-height:1.3}
+.adv-opt span{font-size:12px;color:#25a35a;font-weight:700}
+.rel{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);padding:12px 16px;margin-top:8px;font-weight:600;transition:.25s}
+.rel:hover{border-color:var(--gold);color:var(--gold)}
+.m-share{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.m-note{margin-top:20px;font-size:12px;color:var(--mut)}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1),background .35s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1080px){.menu{gap:20px}}
+@media(max-width:980px){
+ header.solid{backdrop-filter:none;background:var(--navy)}
+ .esc-grid,.sym-grid,.ct-grid{grid-template-columns:1fr;gap:50px}
+ .areas-grid{grid-template-columns:repeat(2,1fr)}
+ .blog-grid{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr 1fr;row-gap:44px}.steps:before{display:none}
+ .facts .wrap{grid-template-columns:1fr 1fr}
+ .menu{position:fixed;inset:0 0 0 22%;background:var(--navy);flex-direction:column;align-items:flex-start;padding:110px 36px;gap:26px;transform:translateX(100%);transition:.45s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+ .menu.open{transform:none}
+ .menu a:not(.btn){font-size:13px}
+ .burger{display:block}
+ section{padding:88px 0}
+}
+@media(max-width:620px){
+ .wrap{padding:0 20px}
+ .areas-grid,.blog-grid,.steps,.advs,.facts .wrap{grid-template-columns:1fr}
+ .area{min-height:0}
+ .fact{border-left:0;border-right:0!important;border-bottom:1px solid rgba(198,163,95,.15);padding:20px 6px}
+ .hero:before{inset:10px}
+ .form,.m-box{padding:30px 20px}
+ .socio{padding:32px 26px}
+ .brand .bm{width:36px}.brand b{font-size:14.5px;letter-spacing:.1em}.brand small{font-size:8px;letter-spacing:.38em}
+ #m-body>h3{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="lm draw" data-mm></div><div class="wordmark">Marques &amp; Malheiros</div></div>
+<div id="progress"></div>
+
+<header>
+ <div class="wrap nav">
+  <a href="#inicio" class="brand" aria-label="Marques & Malheiros Advocacia"><div class="bm" data-mm="thick"></div><div class="bt"><b>MARQUES &amp; MALHEIROS</b><small>ADVOCACIA</small></div></a>
+  <ul class="menu" id="menu">
+   <li><a href="#escritorio">O escritório</a></li>
+   <li><a href="#areas">Atuação</a></li>
+   <li><a href="#informativos">Informativos</a></li>
+   <li><a href="#atendimento">Atendimento</a></li>
+   <li><a href="#contato">Contato</a></li>
+   <li><a href="#contato" class="btn btn-gold btn-sm js-contato">WhatsApp</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+ </div>
+</header>
+
+<section class="hero" id="inicio">
+ <div class="wrap hero-in">
+  <div class="hero-mark pending" id="hero-mark" data-mm></div>
+  <h1 class="wordmark fu" style="transition-delay:.5s">Marques &amp; Malheiros</h1>
+  <div class="adv fu" style="transition-delay:.65s"><span>Advocacia</span></div>
+  <p class="tagline fu" style="transition-delay:.8s">Orientação jurídica clara e estratégica, do primeiro contato ao fim do processo.</p>
+  <div class="ctas fu" style="transition-delay:.95s"><button class="btn btn-gold js-contato">Agendar atendimento</button><a class="btn btn-line" href="#areas">Áreas de atuação</a></div>
+  <p class="local fu" style="transition-delay:1.1s">Presencial em <b>Barra do Garças (MT)</b> e <b>Aragarças (GO)</b> · On-line em <b>todo o Brasil</b></p>
+ </div>
+ <a href="#escritorio" class="scroll-ind" aria-label="Rolar a página"><span></span></a>
+</section>
+
+<div class="facts">
+ <div class="wrap">
+  <div class="fact"><small>Atendimento on-line</small><b>Em todo o Brasil</b></div>
+  <div class="fact"><small>Presencial</small><b>Barra do Garças – MT e Aragarças – GO</b></div>
+  <div class="fact"><small>Inscrições</small><b>OAB/MT e OAB/GO</b></div>
+  <div class="fact"><small>Atendimento</small><b>Direto com os sócios</b></div>
+ </div>
+</div>
+
+<section id="escritorio">
+ <div class="wrap esc-grid">
+  <div class="rv">
+   <span class="kick"><i>01</i>O escritório</span>
+   <h2 class="title">Direito com <em>clareza</em> e compromisso.</h2>
+   <p class="lead">A Marques &amp; Malheiros une juristas com o mesmo propósito: explicar o Direito em linguagem simples e construir, junto com cada cliente, a solução mais segura.</p>
+   <p class="lead">Atendemos clientes de todo o Brasil de forma on-line e recebemos presencialmente em Barra do Garças (MT) e Aragarças (GO), na divisa entre os dois estados. Você fala diretamente com quem cuida do seu caso sem sair de casa.</p>
+   <ul class="vals">
+    <li><i>I</i><div><b>Ética</b><span>Atuação fiel ao Código de Ética da OAB e à confiança do cliente.</span></div></li>
+    <li><i>II</i><div><b>Transparência</b><span>Informação clara sobre riscos, prazos e cada etapa.</span></div></li>
+    <li><i>III</i><div><b>Estratégia</b><span>Análise cuidadosa antes de qualquer decisão.</span></div></li>
+    <li><i>IV</i><div><b>Proximidade</b><span>Atendimento humano, presencial ou on-line.</span></div></li>
+   </ul>
+  </div>
+  <div id="socios"></div>
+ </div>
+</section>
+
+<section class="dark" id="areas">
+ <div class="wrap">
+  <div class="rv center"><div class="orn" data-mm></div><span class="kick"><i>02</i>Áreas de atuação</span><h2 class="title">Onde <em>atuamos</em>.</h2><p class="lead">Escolha uma área para ver os casos que atendemos, tirar dúvidas rápidas e falar direto com um advogado.</p></div>
+  <div class="areas-grid" id="areas-grid"></div>
+ </div>
+</section>
+
+<section id="informativos">
+ <div class="wrap">
+  <div class="blog-top">
+   <div class="rv"><span class="kick"><i>03</i>Informativos</span><h2 class="title">Será que isso <em>aconteceu com você?</em></h2><p class="lead">Os temas que tratamos no Instagram, explicados com calma. Se identificou? Fale com a gente.</p></div>
+   <div class="chips rv" id="blog-cats"></div>
+  </div>
+  <div class="blog-grid" id="blog-grid"></div>
+ </div>
+</section>
+
+<section class="white" id="atendimento">
+ <div class="wrap">
+  <div class="rv"><span class="kick"><i>04</i>Como funciona</span><h2 class="title">Atendimento <em>simples</em>, de onde você estiver.</h2></div>
+  <div class="steps">
+   <div class="step rv"><div class="k"><span>1</span></div><h3>Chame no WhatsApp</h3><p>Conte o que aconteceu por mensagem ou áudio, como for mais fácil. O primeiro atendimento é marcado por ali mesmo.</p></div>
+   <div class="step rv"><div class="k"><span>2</span></div><h3>Converse com o advogado</h3><p>Por videochamada, de qualquer lugar do Brasil, ou presencialmente em Barra do Garças e Aragarças.</p></div>
+   <div class="step rv"><div class="k"><span>3</span></div><h3>Envie os documentos</h3><p>Fotos legíveis de contratos, extratos, laudos e notificações já permitem começar a análise.</p></div>
+   <div class="step rv"><div class="k"><span>4</span></div><h3>Acompanhe cada etapa</h3><p>Você é avisado dos passos importantes e entende o que cada um significa para o seu caso.</p></div>
+  </div>
+  <div class="steps-cta rv"><button class="btn btn-ink js-contato">Começar pelo WhatsApp →</button></div>
+ </div>
+</section>
+
+<section class="dark" id="marca">
+ <div class="wrap">
+  <div class="rv"><span class="kick"><i>05</i>Nossa marca</span><h2 class="title">O significado do <em>monograma</em>.</h2><p class="lead">Passe o mouse ou toque em cada item para ver o que ele representa.</p></div>
+  <div class="sym-grid">
+   <div class="rv">
+    <div class="mark pending" id="mark" data-mm="cx" data-draw></div>
+    <div class="replay"><button class="btn btn-line btn-sm" id="replay">↻ Ver a marca se formar</button></div>
+   </div>
+   <div class="parts rv" id="parts">
+    <button class="part" data-p="dois"><div class="k">M</div><div><small>Marques &amp; Malheiros</small><h3>Os dois M</h3><div class="txt"><p>Um M para cada sobrenome que dá nome ao escritório. Juntos, formam a assinatura da casa.</p></div></div></button>
+    <button class="part" data-p="laco"><div class="k">&amp;</div><div><small>União</small><h3>O entrelaçamento</h3><div class="txt"><p>As letras se cruzam e se apoiam uma na outra: nenhuma está completa sozinha. É a parceria dos sócios na condução de cada caso.</p></div></div></button>
+    <button class="part" data-p="cores"><div class="k">◆</div><div><small>Identidade</small><h3>As cores</h3><div class="txt"><p>Cores sóbrias, próprias da tradição jurídica.</p><div class="cores"><span class="cor"><i style="background:#0f1a2b"></i>Azul-marinho: confiança</span><span class="cor"><i style="background:#c6a35f"></i>Dourado: excelência</span><span class="cor"><i style="background:#f4efe6"></i>Marfim: clareza</span></div></div></div></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <div class="rv center"><div class="orn ink-mm" data-mm></div><span class="kick"><i>06</i>Dúvidas frequentes</span><h2 class="title">Perguntas de quem <em>nos procura</em>.</h2></div>
+  <div class="faq rv">
+   <details><summary>Vocês atendem em quais cidades?<i></i></summary><p>Atendemos clientes de todo o Brasil de forma on-line, por videochamada e WhatsApp. O atendimento presencial é em Barra do Garças (MT) e Aragarças (GO).</p></details>
+   <details><summary>Moro longe. O processo pode ser feito à distância?<i></i></summary><p>Sim. Hoje a maior parte dos processos é eletrônica, e reuniões, assinaturas e envio de documentos podem ser feitos on-line.</p></details>
+   <details><summary>Quais documentos devo levar?<i></i></summary><p>Documento com foto, CPF, comprovante de residência e todos os papéis ligados ao caso: contratos, extratos, laudos, mensagens, notificações e decisões. Se tiver dúvida, pergunte no agendamento.</p></details>
+   <details><summary>Como vou acompanhar o meu caso?<i></i></summary><p>Você recebe atualizações sobre cada etapa importante e pode tirar dúvidas pelos nossos canais de atendimento.</p></details>
+   <details><summary>Como são definidos os honorários?<i></i></summary><p>Os honorários são combinados de forma transparente, em contrato escrito, depois da análise do caso e conforme a tabela de honorários da OAB.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="white" id="contato">
+ <div class="wrap">
+  <div class="rv"><span class="kick"><i>07</i>Contato</span><h2 class="title">Vamos conversar sobre o <em>seu caso</em>?</h2></div>
+  <div class="ct-grid">
+   <div class="rv" id="ct-list"></div>
+   <form class="form rv" id="form">
+    <h3>Envie sua mensagem</h3>
+    <div class="field"><input id="f-nome" placeholder=" " autocomplete="name"><label for="f-nome">Seu nome</label></div>
+    <div class="field"><input id="f-cid" placeholder=" " autocomplete="address-level2"><label for="f-cid">Sua cidade/UF</label></div>
+    <div class="field"><select id="f-assunto"></select><label for="f-assunto">Assunto</label></div>
+    <div class="field"><select id="f-adv"></select><label for="f-adv">Falar com</label></div>
+    <div class="field"><textarea id="f-msg" rows="4" placeholder=" "></textarea><label for="f-msg">Conte brevemente a sua situação</label></div>
+    <button class="btn btn-gold" type="submit">Enviar pelo WhatsApp →</button>
+    <p class="obs">A mensagem abre no WhatsApp para você conferir antes de enviar.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="f-lock"><div data-mm></div><div class="wordmark">Marques &amp; Malheiros</div><div class="adv"><span>Advocacia</span></div></div>
+  <nav class="f-nav"><a href="#escritorio">O escritório</a><a href="#areas">Atuação</a><a href="#informativos">Informativos</a><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a></nav>
+  <p id="foot-oab"></p>
+  <p>Presencial em Barra do Garças (MT) e Aragarças (GO) · Atendimento on-line em todo o Brasil</p>
+  <div class="f-bot">
+   <p>Site de caráter exclusivamente informativo, conforme o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021 do CFOAB.</p>
+   <p>© <span id="ano"></span> Marques &amp; Malheiros Advocacia.</p>
+  </div>
+ </div>
+</footer>
+
+<div class="modal" id="modal"><div class="m-box"><div class="m-wm ink-mm" data-mm></div><button class="m-x" aria-label="Fechar">×</button><div id="m-body"></div></div></div>
+<button id="totop" aria-label="Voltar ao topo">↑</button>
+<button class="wa js-contato" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18.1L0 24l6.1-1.6A12 12 0 1 0 12 0z"/></svg></button>
+
+<script>
+/* ================== SÓCIOS (só nome, cargo e OAB) ================== */
+const ADVS=[
+ {id:'isa',nome:'Dra. Isabella Marques Neres',trat:'Dra. Isabella',ini:'IM',cargo:'Sócia',oabs:['OAB/MT 38.001/O','OAB/GO 80.667'],tel:'5566992131249',telFmt:'(66) 99213-1249',email:'isabellamarquesjuridico@gmail.com'},
+ {id:'ama',nome:'Dr. Amauri Matheus Abreu Malheiros',trat:'Dr. Amauri',ini:'AM',cargo:'Sócio',oabs:['OAB/MT 36.534/O'],tel:'556696022061',telFmt:'(66) 9602-2061',email:'amauri-matheus@hotmail.com'}];
+const INSTAGRAM='https://www.instagram.com/marquesemalheiros/';
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad=n=>String(n).padStart(2,'0');
+const waLink=(tel,t)=>'https://wa.me/'+tel+'?text='+encodeURIComponent(t);
+const msgAgenda=a=>`Olá, ${a.trat}! Vim pelo site da Marques & Malheiros e gostaria de agendar um atendimento.`;
+const msgArea=t=>a=>`Olá, ${a.trat}! Vim pelo site da Marques & Malheiros e gostaria de tirar uma dúvida sobre ${t}.`;
+const msgPost=t=>a=>`Olá, ${a.trat}! Vi o conteúdo "${t}" no site da Marques & Malheiros e acho que isso aconteceu comigo. Gostaria de uma análise.`;
+const IC={wa:'<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>',
+ ig:'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>',
+ pin:'<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+ globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>'};
+
+/* ================== MONOGRAMA MM ================== */
+const MM=(o={})=>`<svg class="mm${o.thick?' thick':''}" viewBox="-1 -6 112 80" aria-hidden="true"><path class="m1" pathLength="1" d="M3 73V3L40 50L77 3V73"/><path class="m2" pathLength="1" d="M30 73V3L68.5 50L107 3V73"/>${o.cx?'<circle class="cx" cx="30" cy="37.3" r="5"/><circle class="cx" cx="54" cy="32.3" r="5"/><circle class="cx" cx="77" cy="39.6" r="5"/>':''}</svg>`;
+$$('[data-mm]').forEach(el=>el.innerHTML=MM({thick:el.dataset.mm==='thick',cx:el.dataset.mm==='cx'}));
+
+/* ================== ÁREAS (t = nome curto no card, f = nome completo) ================== */
+const AREAS=[
+ {t:'Cível',f:'Direito Civil',r:'Contratos, indenizações, cobranças e imóveis.',
+  ex:['Elaboração e revisão de contratos','Indenização por danos materiais e morais','Execução de títulos extrajudiciais (cheques, notas promissórias, contratos)','Despejo e problemas com aluguel','Posse, propriedade e usucapião'],
+  faq:[['Qual o prazo para pedir indenização?','Em regra, 3 anos para reparação civil (art. 206, §3º, V, do Código Civil). Há exceções, como 5 anos em relações de consumo. Por isso vale buscar orientação logo.'],
+       ['Tenho um cheque ou nota promissória sem pagamento. O que fazer?','Esses documentos são títulos executivos: permitem cobrar a dívida de forma mais rápida, pela execução, sem precisar de um processo longo para provar o débito. Os prazos variam conforme o título, então não deixe passar muito tempo.'],
+       ['Contrato verbal tem validade?','Em muitos casos, sim. O desafio é provar: mensagens, comprovantes e testemunhas ajudam. Alguns negócios exigem forma escrita, como a compra de imóvel acima de 30 salários mínimos, que exige escritura pública.']]},
+ {t:'Família e Sucessões',f:'Família e Sucessões',r:'Divórcio, guarda, pensão e inventário.',
+  ex:['Divórcio consensual e litigioso','Guarda e regime de convivência','Pensão alimentícia: fixação, revisão e cobrança','Reconhecimento e dissolução de união estável','Inventário judicial e em cartório, testamento'],
+  faq:[['Dá para fazer divórcio em cartório?','Sim, quando é consensual, sempre com advogado. Regras recentes do CNJ ampliaram essa possibilidade mesmo havendo filhos menores, desde que certas condições sejam cumpridas.'],
+       ['A pensão alimentícia pode ser revista?','Sim. Se mudar a situação financeira de quem paga ou a necessidade de quem recebe, é possível pedir aumento, redução ou até o fim da pensão.'],
+       ['Qual o prazo para abrir inventário?','O Código de Processo Civil prevê 2 meses a contar do falecimento. O atraso pode gerar multa no imposto (ITCMD), conforme a lei de cada estado.']]},
+ {t:'Consumidor',f:'Direito do Consumidor',r:'Negativação, cobranças indevidas e defeitos.',
+  ex:['Nome negativado indevidamente','Cobranças indevidas e devolução em dobro','Produto com defeito e serviço não prestado','Voo atrasado ou cancelado, bagagem extraviada','Compras on-line não entregues'],
+  faq:[['Paguei uma cobrança indevida. Posso receber em dobro?','O Código de Defesa do Consumidor prevê a devolução em dobro do que foi pago indevidamente (art. 42, parágrafo único), salvo engano justificável.'],
+       ['Qual o prazo para reclamar de um defeito?','30 dias para produtos e serviços não duráveis e 90 dias para os duráveis (art. 26 do CDC). No defeito oculto, o prazo conta de quando ele aparece.'],
+       ['Fui negativado sem dever. O que faço?','Guarde a consulta que mostra a negativação e os documentos que provam que a dívida não existe ou foi paga. Pode caber pedido de retirada do nome e de indenização.']]},
+ {t:'Trabalhista',f:'Direito do Trabalho',r:'Para empregados e empregadores.',
+  ex:['Verbas rescisórias e FGTS','Horas extras e adicionais','Reconhecimento de vínculo (carteira não assinada)','Assédio moral e acidente de trabalho','Consultoria preventiva para empregadores'],
+  faq:[['Qual o prazo para entrar com ação trabalhista?','Até 2 anos depois do fim do contrato, podendo cobrar direitos dos últimos 5 anos (art. 7º, XXIX, da Constituição).'],
+       ['Fui demitido. Em quanto tempo a empresa deve pagar?','As verbas rescisórias devem ser pagas em até 10 dias a partir do fim do contrato (art. 477, §6º, da CLT).']]},
+ {t:'Previdenciário',f:'Direito Previdenciário',r:'Aposentadorias, auxílios e BPC/LOAS.',
+  ex:['Aposentadoria por idade, tempo, especial e rural','Auxílio por incapacidade','BPC/LOAS para idosos e pessoas com deficiência','Pensão por morte e revisão de benefícios','Isenção de Imposto de Renda para aposentados com doenças graves'],
+  faq:[['O INSS negou meu benefício. Posso recorrer?','Sim. É possível recorrer no próprio INSS, em até 30 dias da ciência da decisão, ou buscar o Judiciário.'],
+       ['Trabalho rural conta para aposentadoria?','Sim. O trabalhador rural pode se aposentar por idade mais cedo (60 anos homens e 55 mulheres), comprovando a atividade rural.'],
+       ['Aposentado com câncer paga Imposto de Renda?','A Lei 7.713/88 garante isenção sobre aposentadoria, pensão e reforma para portadores de doenças graves, entre elas a neoplasia maligna, mesmo após o fim do tratamento.']]},
+ {t:'Bancário',f:'Direito Bancário',r:'Juros abusivos, golpes e superendividamento.',
+  ex:['Revisão de juros abusivos em empréstimos e financiamentos','Busca e apreensão de veículo','Empréstimo consignado não contratado e descontos indevidos','Golpes e fraudes bancárias (Pix, cartão, conta)','Superendividamento e renegociação de dívidas'],
+  faq:[['Caí num golpe do Pix. O banco pode ser responsabilizado?','Depende do caso. Avise o banco imediatamente e peça a devolução pelo MED (Mecanismo Especial de Devolução), registre boletim de ocorrência e guarde os comprovantes. Se houve falha de segurança do banco, pode haver responsabilidade.'],
+       ['Estão descontando um empréstimo que não fiz.','Guarde os extratos e o histórico de empréstimos (no caso de aposentados, pelo Meu INSS). É possível pedir a suspensão dos descontos, a devolução dos valores e, conforme o caso, indenização.'],
+       ['Atrasei o financiamento. Podem tomar meu carro?','Em contratos com alienação fiduciária, o banco pode pedir a busca e apreensão depois de comprovar o atraso. Procure orientação logo: os prazos para pagar ou se defender após a apreensão são curtos.'],
+       ['Existe lei para quem não consegue pagar as dívidas?','Sim. A Lei do Superendividamento (Lei 14.181/2021) permite repactuar as dívidas de consumo preservando o mínimo necessário para viver.']]},
+ {t:'Saúde',f:'Direito da Saúde',r:'Planos de saúde, tratamentos e medicamentos.',
+  ex:['Negativa de cirurgia, exame ou tratamento','Terapias para autismo (TEA) e coparticipação abusiva','Reajustes abusivos de plano de saúde','Fornecimento de medicamentos pelo SUS','Home care e internação'],
+  faq:[['O plano negou meu tratamento. O que faço?','Peça a negativa por escrito, que o plano é obrigado a fornecer, e guarde o relatório médico. Muitas negativas podem ser revistas, inclusive com pedido de urgência na Justiça.'],
+       ['A coparticipação pode ser cobrada sem limite?','Não. A coparticipação é permitida, mas não pode inviabilizar o tratamento. No TJMT, em casos de TEA com terapia multidisciplinar, há decisões limitando a cobrança.']]},
+ {t:'Criminal',f:'Direito Penal',r:'Defesa do inquérito ao julgamento.',
+  ex:['Acompanhamento em delegacia e audiência de custódia','Defesa em inquérito e processo criminal','Juizado Especial Criminal (transação penal e suspensão do processo)','Habeas corpus e Tribunal do Júri','Execução penal (progressão de regime, benefícios)'],
+  faq:[['Fui chamado para depor na delegacia. Preciso de advogado?','Não é obrigatório, mas é muito recomendável. Quem é investigado tem direito de ser acompanhado por advogado e de permanecer em silêncio.'],
+       ['O que é audiência de custódia?','Depois de uma prisão em flagrante, a pessoa deve ser levada a um juiz, em regra em até 24 horas. O juiz avalia se a prisão foi legal e se deve ser mantida.'],
+       ['O que é transação penal?','Nas infrações de menor potencial ofensivo, julgadas no Juizado Especial Criminal, pode ser oferecido um acordo, como pagamento de prestação ou serviço à comunidade, que evita o processo criminal.']]},
+ {t:'Ambiental',f:'Direito Ambiental',r:'Multas, embargos e regularização rural.',
+  ex:['Defesa em autos de infração e multas ambientais (IBAMA, SEMA-MT, SEMAD-GO)','Embargo e desembargo de áreas','CAR (Cadastro Ambiental Rural) e regularização','Licenciamento ambiental','Defesa em crimes ambientais e consultoria para produtores rurais'],
+  faq:[['Recebi uma multa ambiental. Tenho prazo para me defender?','Sim. No âmbito federal, a defesa contra o auto de infração deve ser apresentada em 20 dias (Decreto 6.514/2008). Os órgãos estaduais têm regras próprias. Não deixe o prazo passar.'],
+       ['Minha área foi embargada. O que fazer?','É possível apresentar defesa, comprovar a regularização e pedir o desembargo. Ter o CAR atualizado e a documentação do imóvel ajuda muito.'],
+       ['O que é o CAR?','O Cadastro Ambiental Rural é o registro ambiental obrigatório dos imóveis rurais. Ele é a base da regularização ambiental e costuma ser exigido para crédito rural.']]},
+ {t:'Público',f:'Direito Público',r:'Servidores, concursos e licitações.',
+  ex:['Direitos de servidores públicos','Concursos públicos','Licitações e contratos administrativos','Defesa em processos administrativos e de improbidade','Ações contra o Poder Público e desapropriação'],
+  faq:[['Fui eliminado de um concurso de forma injusta. Posso recorrer?','Depende do motivo. O edital prevê prazos curtos para recurso administrativo e, havendo ilegalidade, é possível ir ao Judiciário, inclusive por mandado de segurança (prazo de 120 dias).'],
+       ['O Poder Público pode ser condenado a indenizar?','Sim. Em regra, o Estado responde pelos danos que seus agentes causarem a terceiros, independentemente de culpa (art. 37, §6º, da Constituição).']]},
+ {t:'Consultoria',f:'Consultoria Jurídica',r:'Prevenção para pessoas e empresas.',
+  ex:['Pareceres jurídicos','Elaboração e revisão de contratos empresariais','Análise de riscos antes de negócios e compra de imóveis','Adequação à LGPD','Assessoria jurídica contínua para empresas'],
+  faq:[['Qual a diferença entre consultoria e processo?','A consultoria atua antes do problema: analisa riscos, revisa contratos e orienta decisões. Muitas vezes evita um processo.'],
+       ['Vale a pena revisar um contrato antes de assinar?','Sim. Cláusulas de multa, prazo, reajuste e rescisão podem gerar grandes prejuízos depois. Revisar antes é a forma mais segura de evitar surpresas.']]}];
+
+/* ================== INFORMATIVOS (posts do Instagram) ==================
+   Para criar um post novo: copie um bloco { ... } inteiro e mude os textos.
+   *texto*  = dourado itálico (títulos)   |   **texto** = dourado em negrito
+   Cada slide pode ter: h (título), rule (linha), sub, big, p:[parágrafos], list:[itens], cta, note
+   "area" usa o nome curto da área (ex.: 'Saúde') e liga o post a ela em "Leia também". */
+const POSTS=[
+ {id:'ir-cancer',cat:'Previdenciário',area:'Previdenciário',tag:'Imposto de Renda · Câncer',
+  titulo:'Aposentado com câncer pode ter direito à isenção do Imposto de Renda',
+  resumo:'Inclusive quem já terminou o tratamento ou está em remissão. Veja quem tem direito, o que o laudo precisa ter e como pedir de volta os últimos 5 anos.',
+  slides:[
+   {h:'Aposentado com câncer pode ter direito à *isenção do Imposto de Renda.*',rule:true,p:['Inclusive quem já terminou o tratamento ou está em remissão.']},
+   {h:'Quem pode *ter direito*',list:['Aposentados (INSS, previdência privada ou regime próprio)','Pensionistas','Militares reformados ou na reserva remunerada','Servidores públicos inativos'],note:'A isenção vale para rendimentos de aposentadoria, pensão ou reforma, com base na Lei nº 7.713/88.'},
+   {h:'Remissão *não tira* o direito',rule:true,p:['Não é preciso estar em tratamento nem com a doença ativa.','O direito nasce com o diagnóstico de neoplasia maligna e permanece mesmo após o fim do tratamento, segundo a jurisprudência, inclusive do STJ.']},
+   {h:'O laudo médico é *essencial*',sub:'Ele deve conter, no mínimo:',list:['Descrição da doença como “Neoplasia Maligna”','Código da CID','Data exata do diagnóstico','Tratamento realizado ou em andamento','Assinatura, carimbo e CRM do médico']},
+   {h:'É possível pedir de volta os *últimos 5 anos*',rule:true,p:['Além de cessar os descontos para o futuro, pode-se buscar a restituição do IR pago indevidamente nos últimos 5 anos, contados a partir da data do pedido.'],note:'Exemplo: diagnóstico em 2018 e pedido em 2025 permite pedir a devolução do IR descontado desde 2020.'},
+   {h:'Não deixe seu direito *para trás*',rule:true,cta:'Para mais informações, entre em contato conosco.'}]},
+ {id:'coparticipacao-tea',cat:'Saúde',area:'Saúde',tag:'Direito da Saúde · Autismo',
+  titulo:'A coparticipação do tratamento do seu filho está pesando demais?',
+  resumo:'Em casos de autismo com tratamento multidisciplinar, o TJMT tem limitado a cobrança a até 2× o valor da mensalidade do plano. Entenda e veja o que guardar.',
+  slides:[
+   {h:'A coparticipação do tratamento do seu filho *está pesando demais?*',rule:true,p:['Em casos de autismo com tratamento multidisciplinar, o TJMT tem limitado a cobrança a **até 2× o valor da mensalidade** do plano.','Você pode ter direito de questionar esse valor.']},
+   {h:'A coparticipação é *permitida.*',rule:true,p:['A cobrança está prevista na Lei 9.656/98 e, em regra, é válida.','Mas existe um limite: ela não pode se tornar uma barreira que dificulte ou inviabilize a continuidade do tratamento.']},
+   {h:'O que a Justiça de Mato Grosso tem decidido',rule:true,big:'até 2×',p:['o valor da mensalidade do plano, por mês, em casos de criança com TEA em tratamento multidisciplinar contínuo.'],note:'O excedente pode ser cobrado nos meses seguintes, respeitado o teto mensal e sem juros ou multa.'},
+   {h:'O que *guardar* para analisar o caso',list:['Boletos e faturas com os valores de coparticipação','Relatórios e prescrições das terapias','O contrato do plano de saúde e o valor da mensalidade']},
+   {h:'Ficou com *dúvida?*',rule:true,cta:'Para mais informações, procure um advogado ou entre em contato conosco pela DM para esclarecer suas dúvidas.',note:'Cada caso exige análise individual.'}]}];
+
+/* ================== SÓCIOS E CONTATO ================== */
+$('#socios').innerHTML='<div class="socios-h rv">Sócios</div>'+ADVS.map(a=>`<article class="socio rv"><div class="wm">${MM()}</div><span class="role">${a.cargo}</span><h3>${a.nome}</h3><div class="oab">${a.oabs.map(o=>`<span>${o}</span>`).join('')}</div><div class="acts"><a class="btn btn-gold btn-sm" href="${waLink(a.tel,msgAgenda(a))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-line btn-sm" href="mailto:${a.email}">E-mail</a></div></article>`).join('');
+$('#ct-list').innerHTML=ADVS.map(a=>`<div class="ct-adv"><div class="ini">${a.ini}</div><div><b>${a.nome}</b><small>${a.oabs.join(' · ')}</small><a href="${waLink(a.tel,msgAgenda(a))}" target="_blank" rel="noopener">${IC.wa}${a.telFmt}</a><a href="mailto:${a.email}">${IC.mail}${a.email}</a></div></div>`).join('')
+ +`<a class="ct-item" href="${INSTAGRAM}" target="_blank" rel="noopener">${IC.ig}<small>Instagram</small>@marquesemalheiros</a>`
+ +`<div class="ct-item">${IC.pin}<small>Atendimento presencial</small>Barra do Garças – MT · Aragarças – GO</div>`
+ +`<div class="ct-item">${IC.globe}<small>Atendimento on-line</small>Clientes de todo o Brasil, por videochamada e WhatsApp</div>`;
+$('#foot-oab').innerHTML=ADVS.map(a=>`${a.nome} · ${a.oabs.join(' · ')}`).join('<br>');
+
+/* ================== JANELA ================== */
+function abrirModal(html){$('#m-body').innerHTML=html;$('#modal').classList.add('open');document.body.classList.add('lock');$('.m-box').scrollTop=0;}
+function fecharModal(){$('#modal').classList.remove('open');document.body.classList.remove('lock');if(location.hash.startsWith('#post-'))history.replaceState(null,'',location.pathname+location.search);}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('.m-x'))fecharModal();});
+addEventListener('keydown',e=>{if(e.key==='Escape')fecharModal();const c=$('#car');if($('#modal').classList.contains('open')&&c){if(e.key==='ArrowRight')c.go(c.cur()+1);if(e.key==='ArrowLeft')c.go(c.cur()-1);}});
+const advBtns=(fn=msgAgenda)=>`<div class="advs">${ADVS.map(a=>`<a class="adv-opt" href="${waLink(a.tel,fn(a))}" target="_blank" rel="noopener"><div class="ini">${a.ini}</div><div><b>${a.trat}</b><span>● Chamar no WhatsApp</span></div></a>`).join('')}</div>`;
+function abrirContato(){abrirModal(`<span class="kick">Atendimento</span><h3>Com quem você quer falar?</h3><p class="lead">Escolha o advogado e a conversa abre direto no WhatsApp. Atendemos todo o Brasil on-line.</p><div class="m-sec">${advBtns()}</div>`);}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.js-contato');if(b){e.preventDefault();abrirContato();return;}
+ const p=e.target.closest('[data-post]');if(p){e.preventDefault();abrirPost(p.dataset.post);}});
+
+/* ================== ÁREAS ================== */
+$('#areas-grid').innerHTML=AREAS.map((a,i)=>`<button class="area rv" data-i="${i}"><span class="n">${pad(i+1)}</span><h3>${a.t}</h3><p>${a.r}</p><span class="more">Ver casos <i>→</i></span></button>`).join('')
+ +`<button class="area cta rv js-contato"><span class="n">${pad(AREAS.length+1)}</span><h3>Outra questão?</h3><p>Conte o seu caso e explicamos se podemos ajudar.</p><span class="more">Falar com a gente <i>→</i></span></button>`;
+$$('.area[data-i]').forEach(c=>c.addEventListener('click',()=>abrirArea(+c.dataset.i)));
+function abrirArea(i){const a=AREAS[i],rel=POSTS.filter(p=>p.area===a.t);
+ abrirModal(`<span class="kick">Área de atuação</span><h3>${a.f}</h3><p class="lead">${a.r}</p>
+ <div class="m-sec"><h4>Casos que atendemos</h4><ul>${a.ex.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="m-sec"><h4>Dúvidas rápidas</h4><div class="mfaq">${a.faq.map(([q,r])=>`<details><summary>${q}<i></i></summary><p>${r}</p></details>`).join('')}</div></div>
+ ${rel.length?`<div class="m-sec"><h4>Leia também</h4>${rel.map(p=>`<button class="rel" data-post="${p.id}">${p.titulo} →</button>`).join('')}</div>`:''}
+ <div class="m-sec"><h4>Fale com um advogado</h4>${advBtns(msgArea(a.f))}</div>
+ <p class="m-note">As respostas acima são informativas e não substituem a análise do seu caso.</p>`);}
+
+/* ================== INFORMATIVOS ================== */
+const fmt=s=>String(s||'').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+function slideHTML(p,i){const s=p.slides[i],n=p.slides.length;
+ const body=[s.h?`<h4 class="sl-h${s.list&&s.list.length>4?' sm':''}">${fmt(s.h)}</h4>`:'',s.rule?'<div class="sl-rule"></div>':'',s.sub?`<p class="sl-note">${fmt(s.sub)}</p>`:'',
+  s.big?`<div class="sl-big">${fmt(s.big)}</div>`:'',...(s.p||[]).map(t=>`<p class="sl-p">${fmt(t)}</p>`),
+  s.list?`<ol class="sl-list">${s.list.map((t,k)=>`<li><b>${k+1}</b><span>${fmt(t)}</span></li>`).join('')}</ol>`:'',
+  s.cta?`<div class="sl-cta"><small>FALE COM UM ADVOGADO</small><p>${fmt(s.cta)}</p></div>`:'',s.note?`<p class="sl-note">${fmt(s.note)}</p>`:''].join('');
+ return `<div class="slide"><div class="sl-wm">${MM()}</div><div class="sl-in"><div class="sl-eb">${p.tag}</div><div class="sl-body">${body}</div><div class="sl-foot"><div class="sl-brand">${MM({thick:true})}<div><b>Marques &amp; Malheiros</b><small>ADVOCACIA</small></div></div>${i===0?'<span class="sl-disc">Cada caso exige análise individual.</span>':`<span class="sl-num">${pad(i+1)} / ${pad(n)}</span>`}</div></div></div>`;}
+const igTop=`<div class="ig-top"><span class="ig-av">${MM({thick:true})}</span><div><b>marquesemalheiros</b><small>Barra do Garças, MT</small></div></div>`;
+const cats=['Todos',...new Set(POSTS.map(p=>p.cat))];
+$('#blog-cats').innerHTML=cats.map((c,i)=>`<button type="button" class="${i?'':'on'}">${c}</button>`).join('');
+$('#blog-grid').innerHTML=POSTS.map(p=>`<article class="post rv" data-cat="${p.cat}"><button class="post-btn" data-post="${p.id}">${igTop}<div class="post-cover">${slideHTML(p,0)}</div><div class="post-info"><span class="post-cat">${p.cat}</span><h3>${p.titulo}</h3><p>${p.resumo}</p><span class="more">Ver conteúdo <i>→</i></span></div></button></article>`).join('')
+ +`<article class="post rv" data-cat="*"><a class="post-btn post-soon" href="${INSTAGRAM}" target="_blank" rel="noopener"><div class="wm">${MM()}</div><svg class="ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><h3>Novos conteúdos toda semana</h3><p>Acompanhe nossos posts e dicas no Instagram.</p><span class="btn btn-gold btn-sm">@marquesemalheiros</span></a></article>`;
+$$('#blog-cats button').forEach(b=>b.onclick=()=>{$$('#blog-cats button').forEach(x=>x.classList.toggle('on',x===b));
+ $$('.post').forEach(p=>p.classList.toggle('off',b.textContent!=='Todos'&&p.dataset.cat!=='*'&&p.dataset.cat!==b.textContent));});
+function carrossel(root,dots){const tr=root.querySelector('.car-track'),n=tr.children.length,pv=root.querySelector('.car-prev'),nx=root.querySelector('.car-next');let i=0;
+ dots.innerHTML=Array.from({length:n},(_,k)=>`<button aria-label="Slide ${k+1}"></button>`).join('');
+ const go=k=>{i=Math.max(0,Math.min(n-1,k));tr.style.transform=`translateX(${-i*100}%)`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));pv.disabled=i===0;nx.disabled=i===n-1;};
+ pv.onclick=()=>go(i-1);nx.onclick=()=>go(i+1);[...dots.children].forEach((d,k)=>d.onclick=()=>go(k));
+ let x0=null;tr.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+ tr.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null;});
+ root.go=go;root.cur=()=>i;go(0);}
+function abrirPost(id){const p=POSTS.find(x=>x.id===id);if(!p)return;
+ const link=location.href.split('#')[0]+'#post-'+p.id;
+ abrirModal(`<span class="kick">${p.cat}</span><h3>${p.titulo}</h3><p class="lead">${p.resumo}</p>
+ <div class="car" id="car"><div class="car-track">${p.slides.map((s,i)=>slideHTML(p,i)).join('')}</div><button class="car-prev" aria-label="Anterior">‹</button><button class="car-next" aria-label="Próximo">›</button></div><div class="car-dots" id="car-dots"></div>
+ <div class="m-sec m-hit"><h4>Isso aconteceu com você?</h4><p>Cada caso exige análise individual. Escolha um advogado e conte o que aconteceu:</p>${advBtns(msgPost(p.titulo))}</div>
+ <div class="m-share"><a class="btn btn-ink btn-sm" href="https://wa.me/?text=${encodeURIComponent(p.titulo+' – '+link)}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="btn btn-ink btn-sm" href="${INSTAGRAM}" target="_blank" rel="noopener">Ver no Instagram</a></div>
+ <p class="m-note">Conteúdo informativo. Não substitui a análise do seu caso.</p>`);
+ carrossel($('#car'),$('#car-dots'));history.replaceState(null,'','#post-'+p.id);}
+
+/* ================== NOSSA MARCA ================== */
+const mk=$('#mark');
+function foco(p){if(p)mk.dataset.f=p;else delete mk.dataset.f;$$('.part').forEach(b=>b.classList.toggle('on',b.dataset.p===p));}
+$$('.part').forEach(b=>{b.addEventListener('mouseenter',()=>foco(b.dataset.p));b.addEventListener('click',()=>foco(b.dataset.p));});
+$('#parts').addEventListener('mouseleave',()=>foco(null));
+mk.addEventListener('mouseenter',()=>foco('dois'));mk.addEventListener('mouseleave',()=>foco(null));
+mk.addEventListener('click',()=>foco(mk.dataset.f==='laco'?'dois':'laco'));
+$('#replay').onclick=()=>{mk.classList.remove('draw','pending');void mk.offsetWidth;mk.classList.add('draw');};
+
+/* ================== FORMULÁRIO → WHATSAPP ================== */
+$('#f-assunto').innerHTML='<option value="">Selecione…</option>'+AREAS.map(a=>`<option>${a.f}</option>`).join('')+'<option>Outro assunto</option>';
+$('#f-adv').innerHTML=ADVS.map(a=>`<option value="${a.id}">${a.trat}</option>`).join('');
+$('#form').onsubmit=e=>{e.preventDefault();const n=$('#f-nome').value.trim(),c=$('#f-cid').value.trim(),as=$('#f-assunto').value,m=$('#f-msg').value.trim();
+ const a=ADVS.find(x=>x.id===$('#f-adv').value)||ADVS[0];
+ if(!n||!m){alert('Preencha seu nome e a mensagem.');return;}
+ window.open(waLink(a.tel,`Olá, ${a.trat}! Meu nome é ${n}${c?', de '+c:''}.${as?'\nAssunto: '+as:''}\n\n${m}`),'_blank');};
+$('#ano').textContent=new Date().getFullYear();
+
+/* ================== MENU E ROLAGEM ================== */
+const menu=$('#menu'),burger=$('#burger');
+burger.onclick=()=>{menu.classList.toggle('open');burger.classList.toggle('x');};
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.classList.remove('x');}));
+function onScroll(){const y=scrollY;$('header').classList.toggle('solid',y>40);
+ $('#progress').style.width=(y/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%';
+ $('#totop').classList.toggle('show',y>800);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.transitionDelay='',1400);}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=(sib.indexOf(el)%4)*.09+'s';io.observe(el);});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');e.target.classList.add('draw');io2.unobserve(e.target);}}),{threshold:.4});
+$$('[data-draw]').forEach(el=>io2.observe(el));
+
+/* ================== ABERTURA ================== */
+function start(){if(start.done)return;start.done=true;$('#loader').classList.add('out');document.body.classList.add('ready');
+ const h=$('#hero-mark');h.classList.remove('pending');h.classList.add('draw');
+ if(location.hash.startsWith('#post-'))setTimeout(()=>abrirPost(location.hash.slice(6)),600);}
+addEventListener('load',()=>setTimeout(start,RM?0:1500));setTimeout(start,4000);
+</script>
+</body>
+</html>
